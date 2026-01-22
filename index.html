@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinGuard - Anomaly Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>FinGuard</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Financial Anomaly Detection</h1>
+            <p>Advanced AI-powered system to detect fraudulent transactions in real-time using Isolation Forest and
+                HDBSCAN.</p>
+        </header>
+
+        <section class="upload-section" id="upload-section">
+            <div class="drop-zone" id="drop-zone">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h3>Upload Transaction Data</h3>
+                <p>Drag & drop your CSV file here or click to browse</p>
+                <input type="file" id="file-input" accept=".csv" hidden>
+                <button class="btn-primary" onclick="document.getElementById('file-input').click()">Select File</button>
+                <div class="requirements-hint">
+                    <p><i class="fa-solid fa-circle-info"></i> Required Columns:</p>
+                    <div class="tags">
+                        <span>
+                            <h5>Transaction Amount</h5>
+                        </span>
+                        <span>
+                            <h5>Card Number</h5>
+                        </span>
+                        <span>
+                            <h5>Transaction Date and Time</h5>
+                        </span>
+                        <span>
+                            <h5>Merchant</h5>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div id="file-info" class="file-info hidden">
+                <i class="fa-solid fa-file-csv"></i>
+                <span id="filename">data.csv</span>
+                <button class="btn-icon" id="remove-file"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <button id="analyze-btn" class="btn-analyze hidden">
+                <i class="fa-solid fa-bolt"></i> Analyze Transactions
+            </button>
+        </section>
+
+        <section id="loading" class="loading hidden">
+            <div class="loader"></div>
+            <p>Processing transactions...</p>
+        </section>
+
+        <section id="results" class="results hidden">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="icon-box risk-high">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>High Risk</h3>
+                        <p id="high-risk-count">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box risk-medium">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Avg Risk Score</h3>
+                        <p id="avg-risk-score">0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box risk-low">
+                        <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Analyzed</h3>
+                        <p id="total-analyzed">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Risk Distribution</h3>
+                    <canvas id="riskChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Anomalies by Hour</h3>
+                    <canvas id="timeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="card-header">
+                    <h3>Top High-Risk Transactions</h3>
+                    <button class="btn-secondary"><i class="fa-solid fa-download"></i> Export</button>
+                </div>
+                <div class="table-responsive">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date/Time</th>
+                                <th>Amount</th>
+                                <th>Merchant</th>
+                                <th>Risk Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
